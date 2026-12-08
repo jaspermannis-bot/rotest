@@ -1,0 +1,181 @@
+# RoTest Testing Bot configuration
+# Leave server/channel/staff IDs blank until you have them. The bot starts
+# anyway and logs a warning for each unset value.
+
+guild_id:
+
+channels:
+  volunteer: 1565637249327173703          # Voluntary Tests announcements
+  paid: 1565637337294184459               # Paid Tests announcements
+  vip: 1577362888979386468                # VIP Tests announcements (legacy key: private)
+  active:                                 # per-test active listings (optional; the board is the live list)
+  upcoming: 1565636991264235540           # scheduled / upcoming tests
+  request: 1565290765901627484            # Request Tests: ticket parent (thread or category)
+  request_logs: 1577363538908020877       # ticket open / accept / decline / close / deposit logs
+  tickets_category:                       # unused when channels.request is set
+  logs: 1577363538908020877               # same as request_logs
+  board: 1565636905649832046              # Live Test Board (list of active tests), one edited message
+  spotlight: 1577369800856838245          # Monthly Top 5 Testers of the Month image card
+
+roles:
+  staff: [1577302122721185943]           # Staff: accept/decline requests, confirm deposits, pay testers
+  trial_staff_id:                       # optional; falls back to the role named Trial Staff
+  staff_id: 1577302122721185943          # role whose position gates blacklisting (must be ABOVE this)
+  active_tester: "Active Tester"
+  active_tester_id: 1577302551357821068  # 10% tester fee (others 20%)
+  experienced_tester: "Experienced Tester"  # required to join VIP Tests
+  experienced_tester_id: 1577302477559304284  # given manually
+  blacklisted_id: 1577310051826143416    # auto-removed by the bot at expiry
+
+fees:                    # taken from tester earnings; devs pay no hosting fee
+  active_tester_pct: 10
+  default_pct: 20
+  dev_hosting_fee: 0
+
+blacklist:
+  days: 30
+  volunteer_reduction_days: 1   # each completed Volunteer Test removes this many days
+
+volunteer:
+  max_bugs_per_tester: 3
+  auto_lock_hours: 24
+
+payments:                # devs pay via the Roblox group fund (staff-made gamepass)
+  group_url: https://www.roblox.com/share/g/373369947
+  deposit_url:           # optional default gamepass link for the Deposit Funds button
+  sample_urls:           # optional "View Sample" links
+    bugs_trello:
+    reward_list:
+    test_summary:
+
+# Reward-per-tester select options (Discord max 25: up to 24 presets + 'Custom amount').
+# Only options >= the type's min_payment are shown (VIP: 750+).
+reward_options: [100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1200, 1500, 2000]
+
+services:                # Paid Services panel prices (Robux)
+  bugs_trello: 1000
+  reward_list: 500
+  test_summary: 200
+  instant_test: 500      # keep equal to prices.instant_fee
+
+schedule_slots: []       # e.g. ["Sat 6 Dec · 18:00 IST", "Sun 7 Dec · 20:00 IST"] (max 8)
+
+# Emoji placeholders: paste "<:name:id>" (use /list-emojis). Blank = no emoji.
+emojis:
+  settings: "<:settings:1577323609633067252>"
+  leaderboard: "<:medal:1577326613442339000>"
+  achievements: "<:medal:1577326613442339000>"
+  medal: "<:medal:1577326613442339000>"
+  spotlight: "<:star:1577326557205364908>"
+  star: "<:star:1577326557205364908>"
+  vip: "<:vipcrown:1577326518319841413>"
+  verified: "<:verified:1577345220817977455>"
+  rocket: "<:rocket:1577345266871312454>"
+  pc: "<:pc:1577326784859607222>"
+  mobile: "<:mobile:1577326820444082286>"
+  console: "<:console:1577326745336680510>"
+  robux: "<:robux:1577331942041321574>"
+  bug_hunter: "<:bughunter:1577335623482605670>"
+  bugs_trello: "<:bughunter:1577335623482605670>"
+  reward_list: "<:robux:1577331942041321574>"
+  test_summary: "<:tick:1577325109549465692>"
+  instant: "<:rocket:1577345266871312454>"
+  scheduled: "<:hourglass:1577323862444736513>"
+  calendar: "<:calendar:1577345349335646290>"
+  clock: "<:clock:1577324020586647603>"
+  wallet: "<:deal:1577327135092248689>"
+  support: "<:suggestion:1577324376867475517>"
+  back: "<:back:1577349400211095634>"
+  next: "<:next:1577349717325783183>"
+  confirm: "<:tick:1577325109549465692>"
+  decline: "<:cross:1577325210099650620>"
+  pending: "<:waiting:1577325263329562705>"
+  group: "<:members:1577327030767325369>"
+  members: "<:members:1577327030767325369>"
+  deal: "<:deal:1577327135092248689>"
+  hourglass: "<:hourglass:1577323862444736513>"
+  tick: "<:tick:1577325109549465692>"
+  cross: "<:cross:1577325210099650620>"
+  waiting: "<:waiting:1577325263329562705>"
+  suggestion: "<:suggestion:1577324376867475517>"
+
+prices:
+  min_testers: 5
+  max_testers: 20
+  min_payment: 100      # Robux per tester
+  instant_fee: 500
+  mod_list_fee: 500
+
+vip_test:              # legacy key private_test: still loads
+  enabled: true
+  # VIP rules: 3-10 testers, 750+ Robux per tester, plus the type_fee VIP host fee.
+  min_testers: 3
+  max_testers: 10
+  min_payment: 750   # VIP minimum reward per tester
+  instant_fee: 0        # Instant start is free inside VIP (host pays the VIP fee)
+  mod_list_enabled: true
+  mod_list_fee: 500
+  type_fee: 1000        # VIP host fee (Robux), added to the host total
+  require_schedule: true
+  # ticket_only: never announced in public or VIP listing channels
+  # announce_vip_channel: announced only in channels.vip
+  visibility: announce_vip_channel
+  auto_create_channel: true
+  channel_name: vip-tests
+
+settings:
+  auto_approve: false
+  wizard_timeout_seconds: 600
+  default_timezone: Asia/Kolkata   # IST; used only to interpret the requester's typed times
+  completions_for_active_tester: 5
+  database_path: rotest.db
+  listing_loop_seconds: 30
+  moderation_loop_seconds: 60     # blacklist expiry + volunteer auto-lock loop (state in SQLite)
+  health_port: 8080                # overridden by PORT or HEALTH_PORT on Render
+
+# DM notifications. Closed DMs fail silently (logged + audited as dm_failed).
+# Placeholders: active_tester {fee_pct}; paid {amount} {test_id} {game} {fee};
+# blacklisted {reason} {expires}; unblacklisted {how}; request_accepted/declined {test_id} {game} {reason};
+# starting_soon {test_id} {game} {start}; welcome {verify_channel} {request_channel} {volunteer_channel}
+# {paid_channel} {support_channel} {active_threshold} {active_fee} {default_fee}. Blank = built-in default.
+notifications:
+  enabled: true
+  active_reminder_count: 3          # reminder DMs after Active Tester is granted
+  active_reminder_interval_days: 7  # spacing between reminders (persistent schedule)
+  starting_soon_minutes: 30         # DM joined testers this long before a scheduled start
+  achievement_dm: true             # DM when an achievement unlocks
+  welcome_enabled: false            # welcome-on-join DM stub; off by default
+  welcome_channels:                 # channel IDs (rendered as #mentions) or plain text
+    verify_channel:
+    request_channel:
+    volunteer_channel:
+    paid_channel:
+    support_channel:
+  templates:
+    active_tester:
+    active_reminder:
+    paid:
+    blacklisted:
+    unblacklisted:
+    request_accepted:
+    request_declined:
+    starting_soon:
+    welcome:
+
+spotlight:                # monthly post in channels.spotlight, once per calendar month (stored in DB)
+  day: 1                  # 1st of the month, in settings.default_timezone (IST)
+  time: "10:00"           # covers the previous calendar month
+
+# Achievements (blank = built-in set). metric: tests | bugs | streak | vip | earned
+achievements:
+#  first_test: {label: "First test", metric: tests, threshold: 1}
+#  first_bug: {label: "First bug", metric: bugs, threshold: 1}
+#  bugs_10: {label: "10 bugs", metric: bugs, threshold: 10}
+#  tests_5: {label: "5 tests", metric: tests, threshold: 5}
+#  tests_10: {label: "10 tests", metric: tests, threshold: 10}
+#  tests_25: {label: "25 tests", metric: tests, threshold: 25}
+#  streak_3: {label: "3-day streak", metric: streak, threshold: 3}
+#  streak_7: {label: "7-day streak", metric: streak, threshold: 7}
+#  first_vip: {label: "First VIP test", metric: vip, threshold: 1}
+#  robux_1000: {label: "1000 Robux earned", metric: earned, threshold: 1000}
+#  robux_10000: {label: "10000 Robux earned", metric: earned, threshold: 10000}
